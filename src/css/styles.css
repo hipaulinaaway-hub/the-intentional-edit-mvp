@@ -778,10 +778,24 @@ input, textarea { font: inherit; color: inherit; }
    10 Instagram strip
    ========================================================================== */
 .ig { background: var(--sand); }
-.ig__list {
-  display: grid;
-  grid-template-columns: repeat(var(--ig-count, 7), minmax(0, 1fr));
-  gap: 7px;
+/* Slow ticker: three copies of the tiles slide left by one copy's width, then loop.
+   Each tile carries its own right gap so one copy is exactly a third of the track.
+   Hover pauses it; with reduced motion it sits still and scrolls by hand. */
+.ig__list { overflow: hidden; }
+.ig__track {
+  --ig-w: 16vw;
+  display: flex;
+  width: max-content;
+  animation: ig-ticker var(--ig-time, 70s) linear infinite;
+}
+.ig__track li { flex: none; width: var(--ig-w); padding-right: 7px; }
+@keyframes ig-ticker { to { transform: translateX(calc(-100% / 3)); } }
+@media (hover: hover) and (pointer: fine) {
+  .ig__list:hover .ig__track { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ig__track { animation: none; }
+  .ig__list { overflow-x: auto; scrollbar-width: none; }
 }
 .ig__tile { display: block; overflow: hidden; aspect-ratio: 200 / 250; }
 .ig__tile img {
@@ -1275,15 +1289,7 @@ input, textarea { font: inherit; color: inherit; }
   .faq__intro { max-width: 520px; }
   .faq__list { max-width: 700px; width: 100%; }
 
-  .ig__list {
-    display: flex;
-    gap: 7px;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-  }
-  .ig__list::-webkit-scrollbar { display: none; }
-  .ig__list li { flex: none; width: 180px; scroll-snap-align: start; }
+  .ig__track { --ig-w: 180px; --ig-time: 55s; }
 
   .footer__links, .footer__contact { width: auto; flex: 1; }
 
@@ -1369,8 +1375,8 @@ input, textarea { font: inherit; color: inherit; }
   .faq-item__a { font-size: calc(17px * var(--type)); line-height: calc(26px * var(--type)); padding-bottom: 16px; }
 
   /* Instagram */
-  .ig__list { gap: 5px; }
-  .ig__list li { width: 140px; }
+  .ig__track { --ig-w: 140px; --ig-time: 45s; }
+  .ig__track li { padding-right: 5px; }
 
   /* Footer */
   .footer { gap: 40px; padding: 56px 24px 28px; }

@@ -290,11 +290,16 @@ eleventyExcludeFromCollections: true
       <!-- 10 Instagram strip -->
       {%- if instagram.tiles and instagram.tiles.length %}
       <section class="ig" aria-label="Instagram {{ site.instagram_handle }}">
-        <ul class="ig__list" data-reveal style="--ig-count: {{ instagram.tiles.length }}">
-          {%- asyncEach tile in instagram.tiles %}
-          <li><a class="ig__tile" href="{{ site.instagram_url }}" target="_blank" rel="noopener">{% picture tile.image, tile.alt, "(max-width: 767px) 140px, (max-width: 1199px) 180px, 14vw", [200, 400] %}</a></li>
-          {%- endeach %}
-        </ul>
+        {#- a slow ticker: the tiles are drawn three times and the strip slides one set's width, then loops; the copies are hidden from screen readers and the keyboard -#}
+        <div class="ig__list" data-reveal>
+          <ul class="ig__track">
+            {%- for copy in [1, 2, 3] %}
+            {%- asyncEach tile in instagram.tiles %}
+            <li{% if copy > 1 %} aria-hidden="true"{% endif %}><a class="ig__tile" href="{{ site.instagram_url }}" target="_blank" rel="noopener"{% if copy > 1 %} tabindex="-1"{% endif %}>{% picture tile.image, tile.alt, "(max-width: 767px) 140px, (max-width: 1199px) 180px, 16vw", [200, 400] %}</a></li>
+            {%- endeach %}
+            {%- endfor %}
+          </ul>
+        </div>
       </section>
       {%- endif %}
     </main>
