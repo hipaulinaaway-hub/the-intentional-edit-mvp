@@ -434,6 +434,8 @@ input, textarea { font: inherit; color: inherit; }
    three fade in together from a faint blur, then the name follows. Autoplay is
    driven by the progress line under the active tab (main.js).
    ========================================================================== */
+/* Brown behind the slider, so the margin it opens from reads as brown, not cream */
+.dest-wrap { background: var(--brown); }
 .dest {
   --foot: 156px; /* room for the tabs under the photos */
   position: relative;

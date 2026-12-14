@@ -119,6 +119,7 @@ eleventyExcludeFromCollections: true
     <main id="main">
       {%- if destinations.show and destinations.slides.length %}
       <!-- 02 Destinations slider (The Journal) -->
+      <div class="dest-wrap">
       <section class="dest" id="journal" aria-roledescription="carousel" aria-label="{{ destinations.label }}" data-dest data-autoplay="{{ destinations.autoplay_seconds or 6 }}">
         <div class="dest__bgs" aria-hidden="true">
           {%- for slide in destinations.slides %}
@@ -154,6 +155,7 @@ eleventyExcludeFromCollections: true
           </div>
         </div>
       </section>
+      </div>
       {%- endif %}
 
 
