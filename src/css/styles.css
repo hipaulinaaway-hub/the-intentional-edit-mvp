@@ -823,8 +823,13 @@ input, textarea { font: inherit; color: inherit; }
 .footer__top,
 .footer__bottom { width: 100%; max-width: 1680px; margin-inline: auto; }
 .footer__top { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
-.footer__links { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; width: 360px; }
+.footer__links { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 360px; }
 .footer__links .nav__link { position: relative; color: var(--brown); }
+/* Room under each link, like the header, so the hover line sits 5px below the text
+   (phones use their own 44px tap rows) */
+@media (min-width: 768px) {
+  .footer__links .nav__link { display: inline-block; line-height: 1.2; padding-bottom: 8px; }
+}
 .footer__logo { width: 78px; flex: none; }
 .footer__logo img { width: 100%; height: auto; }
 .footer__contact { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; width: 360px; text-align: right; }
