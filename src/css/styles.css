@@ -435,7 +435,7 @@ input, textarea { font: inherit; color: inherit; }
    driven by the progress line under the active tab (main.js).
    ========================================================================== */
 /* Brown behind the slider, so the margin it opens from reads as brown, not cream */
-.dest-wrap { background: var(--brown); }
+.dest-wrap { background: linear-gradient(var(--brown), var(--brown-dark)); } /* blends Services brown into the CTA brown, no seam */
 .dest {
   --foot: 156px; /* room for the tabs under the photos */
   position: relative;
