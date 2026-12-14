@@ -91,6 +91,15 @@ content:
             label: Heading
             type: string
             description: "Wrap words in *asterisks* to set them in italics, e.g. Our *services*"
+          - name: background
+            label: Background
+            type: select
+            default: brown
+            description: "Brown, or the original cream."
+            options:
+              values:
+                - brown
+                - cream
           - name: items
             label: Service cards
             type: object

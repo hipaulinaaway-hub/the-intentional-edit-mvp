@@ -117,33 +117,8 @@ eleventyExcludeFromCollections: true
     </header>
 
     <main id="main">
-      <!-- 02 Services -->
-      <section class="services" id="services" aria-labelledby="services-title">
-        <div class="section-head" data-reveal-group>
-          <p class="eyebrow" data-reveal>{{ services.eyebrow }}</p>
-          <h2 class="h2" id="services-title" data-reveal>{{ services.title | emphasis | safe }}</h2>
-        </div>
-
-        <div class="services__cards" data-reveal-group>
-          {%- asyncEach item in services.items %}
-          <article class="card" data-reveal>
-            <div class="card__media">
-              <span class="card__stamp" aria-hidden="true">{% picture "/assets/img/stamp-portrait.png", "", "(max-width: 767px) 272px, (max-width: 1199px) 40vw, 360px", [272, 360, 544, 720, 1080] %}</span>
-              <span class="card__photo">{% picture item.image, item.image_alt, "(max-width: 767px) 202px, (max-width: 1199px) 30vw, 268px", [320, 540, 800] %}</span>
-            </div>
-            <div class="card__text">
-              <h3 class="h3"><button class="card__btn" type="button" data-inquire data-service="{{ item.form_option }}">{{ item.title }}<span class="sr-only"> — start an inquiry</span></button></h3>
-              <p class="body card__desc">{{ item.description }}</p>
-            </div>
-          </article>
-          {%- endeach %}
-        </div>
-
-        <button class="btn btn--outline" type="button" data-inquire data-reveal>{{ services.button }}</button>
-      </section>
-
       {%- if destinations.show and destinations.slides.length %}
-      <!-- 03 Destinations slider -->
+      <!-- 02 Destinations slider (The Journal) -->
       <section class="dest" id="journal" aria-roledescription="carousel" aria-label="{{ destinations.label }}" data-dest data-autoplay="{{ destinations.autoplay_seconds or 6 }}">
         <div class="dest__bgs" aria-hidden="true">
           {%- for slide in destinations.slides %}
@@ -180,6 +155,32 @@ eleventyExcludeFromCollections: true
         </div>
       </section>
       {%- endif %}
+
+
+      <!-- 03 Services -->
+      <section class="services{% if services.background == 'brown' %} services--brown{% endif %}" id="services" aria-labelledby="services-title">
+        <div class="section-head" data-reveal-group>
+          <p class="eyebrow" data-reveal>{{ services.eyebrow }}</p>
+          <h2 class="h2" id="services-title" data-reveal>{{ services.title | emphasis | safe }}</h2>
+        </div>
+
+        <div class="services__cards" data-reveal-group>
+          {%- asyncEach item in services.items %}
+          <article class="card" data-reveal>
+            <div class="card__media">
+              <span class="card__stamp" aria-hidden="true">{% picture "/assets/img/stamp-portrait.png", "", "(max-width: 767px) 272px, (max-width: 1199px) 40vw, 360px", [272, 360, 544, 720, 1080] %}</span>
+              <span class="card__photo">{% picture item.image, item.image_alt, "(max-width: 767px) 202px, (max-width: 1199px) 30vw, 268px", [320, 540, 800] %}</span>
+            </div>
+            <div class="card__text">
+              <h3 class="h3"><button class="card__btn" type="button" data-inquire data-service="{{ item.form_option }}">{{ item.title }}<span class="sr-only"> — start an inquiry</span></button></h3>
+              <p class="body card__desc">{{ item.description }}</p>
+            </div>
+          </article>
+          {%- endeach %}
+        </div>
+
+        <button class="btn btn--outline" type="button" data-inquire data-reveal>{{ services.button }}</button>
+      </section>
 
       <!-- 04 Meet Tyler -->
       <section class="about" id="about" aria-labelledby="about-title">
