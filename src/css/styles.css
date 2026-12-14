@@ -575,8 +575,7 @@ input, textarea { font: inherit; color: inherit; }
   --x0: max(0px, (100% - 1440px) / 2);
   position: relative;
   isolation: isolate;
-  min-height: calc(762 * var(--u));
-  padding: calc(250 * var(--u)) 0 max(calc(180 * var(--u)), 72px);
+  padding: max(calc(150 * var(--u)), 88px) var(--gutter);
   overflow: hidden;
   background: var(--brown-dark);
   color: var(--cream);
@@ -590,8 +589,10 @@ input, textarea { font: inherit; color: inherit; }
 .cta__photo--3 { left: calc(var(--x0) + 300 * var(--u));  top: calc(500 * var(--u)); width: calc(150 * var(--u)); height: calc(204 * var(--u)); }
 .cta__script {
   position: absolute;
-  left: calc(var(--x0) - 182 * var(--u)); top: calc(-52.76 * var(--u));
-  width: calc(1990 * var(--u)); height: auto;
+  /* centred behind the copy; main.js drifts it sideways with `translate` on scroll */
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(1360 * var(--u)); height: auto;
   max-width: none;
   z-index: -1;
   pointer-events: none;
@@ -601,19 +602,20 @@ input, textarea { font: inherit; color: inherit; }
   flex-direction: column;
   align-items: flex-start;
   gap: 26px;
-  width: 420px;
+  width: min(640px, 100%);
   margin-inline: auto;
   align-items: center;
   text-align: center;
 }
 .cta__title {
+  text-wrap: balance;
   font-family: var(--serif);
   font-weight: 500;
   font-size: calc(46px * var(--type));
   line-height: 1.05;
   letter-spacing: -0.03em;
 }
-.cta__text { color: var(--cream-85); }
+.cta__text { max-width: 480px; color: var(--cream-85); }
 
 /* Phones and small tablets: the 390px Figma frame — two photos in the top corners,
    copy centred below */
@@ -621,13 +623,13 @@ input, textarea { font: inherit; color: inherit; }
   .cta {
     --u: min(calc(100vw / 390), 1.4px);
     min-height: 0;
-    padding: calc(300 * var(--u)) 24px calc(89 * var(--u));
+    padding: calc(96 * var(--u)) 24px;
     text-align: center;
   }
   .cta__photo--1 { left: 0; top: calc(110 * var(--u)); width: calc(104 * var(--u)); height: calc(142 * var(--u)); }
   .cta__photo--2 { left: auto; right: 0; top: calc(24 * var(--u)); width: calc(120 * var(--u)); height: calc(164 * var(--u)); }
   .cta__photo--3 { display: none; }
-  .cta__script { left: calc(-138 * var(--u)); top: calc(173 * var(--u)); width: calc(696 * var(--u)); }
+  .cta__script { left: 50%; top: 50%; width: calc(560 * var(--u)); }
   .cta__content { align-items: center; gap: 24px; width: auto; max-width: 342px; margin-inline: auto; }
   .cta__text { max-width: 318px; }
 }
