@@ -438,8 +438,8 @@ input, textarea { font: inherit; color: inherit; }
 /* Brown behind the slider, so the margin it opens from reads as brown, not cream */
 /* The Travel Journal: a sand section with a heading, so the photography stands out
    between the brown Services and CTA */
-.dest-wrap { background: var(--sand); padding-top: calc(var(--section-y) * 0.7); }
-.dest-wrap__head { gap: 16px; margin-bottom: 48px; padding-inline: var(--gutter); }
+.dest-wrap { background: var(--sand); padding-top: calc(var(--section-y) * 0.5); }
+.dest-wrap__head { gap: 16px; margin-bottom: 28px; padding-inline: var(--gutter); }
 .dest-wrap__intro { max-width: 440px; color: var(--brown-85); }
 .dest {
   --foot: 156px; /* room for the tabs under the photos */
