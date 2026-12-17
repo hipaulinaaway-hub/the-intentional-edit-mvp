@@ -1360,7 +1360,8 @@ input, textarea { font: inherit; color: inherit; }
   .hero__text { display: none; }
 
   /* Services — horizontal scroll-snap carousel */
-  .services { gap: 40px; padding: calc(var(--section-y) * 0.7) 0; }
+  .services { gap: 28px; padding: calc(var(--section-y) * 0.5) 0; }
+  .services .section-head { gap: 14px; }
   .services__cards {
     display: flex;
     flex-wrap: nowrap;
