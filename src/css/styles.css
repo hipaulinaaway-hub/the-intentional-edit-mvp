@@ -583,7 +583,7 @@ input, textarea { font: inherit; color: inherit; }
   --x0: max(0px, (100% - 1440px) / 2);
   position: relative;
   isolation: isolate;
-  padding: max(calc(150 * var(--u)), 104px) var(--gutter);
+  padding: max(calc(175 * var(--u)), 120px) var(--gutter);
   overflow: hidden;
   background: var(--brown-dark);
   color: var(--cream);
