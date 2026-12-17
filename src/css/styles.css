@@ -399,6 +399,10 @@ input, textarea { font: inherit; color: inherit; }
   overflow-x: clip;
 }
 .about__media { position: relative; }
+/* Desktop: the photo a bit smaller (82% of its column), kept close to the text */
+@media (min-width: 1024px) {
+  .about__media { width: 82%; justify-self: end; }
+}
 .about__photo { position: relative; aspect-ratio: 3 / 4; overflow: hidden; } /* same 3:4 as the other photos */
 .about__photo img {
   position: absolute;
