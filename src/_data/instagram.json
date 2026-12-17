@@ -9,14 +9,6 @@
       "alt": "Instagram post: Meet the person behind the Intentional Edit"
     },
     {
-      "image": "/assets/ig/ig-4-switzerland.jpg",
-      "alt": "Instagram post: Unplugged in Switzerland, day 4"
-    },
-    {
-      "image": "/assets/ig/ig-3-our-services.jpg",
-      "alt": "Instagram post: Our services, explained"
-    },
-    {
       "image": "/assets/ig/ig-6-sailing.jpg",
       "alt": "Instagram post: Tyler sailing on a sunny sea"
     },
@@ -27,6 +19,10 @@
     {
       "image": "/assets/ig/ig-7-travel-advisor.jpg",
       "alt": "Instagram post: The value of a travel advisor, over a Croatian harbour"
+    },
+    {
+      "image": "/assets/ig/ig-3-our-services.jpg",
+      "alt": "Instagram post: Our services, explained"
     }
   ]
 }
