@@ -1389,8 +1389,8 @@ input, textarea { font: inherit; color: inherit; }
   .stamp--about { width: 39.92%; left: 80.66%; top: 86.47%; }
   .about__intro { gap: 24px; }
 
-  /* CTA (layout lives with the section; phones get the lighter, larger heading) */
-  .cta__title { font-weight: 300; font-size: calc(52px * var(--type)); line-height: 1; }
+  /* CTA heading: same size as every other section heading (.h2) on phones */
+  .cta__title { font-size: calc(40px * var(--type)); }
 
   /* FAQ */
   .faq { gap: 40px; padding: var(--section-y) 24px; }
