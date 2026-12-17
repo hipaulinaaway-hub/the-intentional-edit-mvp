@@ -1,6 +1,9 @@
 {
   "show": true,
   "label": "Destinations",
+  "eyebrow": "Where to next",
+  "title": "The Travel *Journal*",
+  "intro": "A few of the places I love most. Tap a destination to start planning your own trip there.",
   "autoplay_seconds": 6,
   "slides": [
     {
