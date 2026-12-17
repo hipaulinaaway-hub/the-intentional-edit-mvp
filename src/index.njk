@@ -145,6 +145,13 @@ eleventyExcludeFromCollections: true
       {%- if destinations.show and destinations.slides.length %}
       <!-- 03 Destinations slider (The Journal) -->
       <div class="dest-wrap">
+        {%- if destinations.title %}
+        <div class="section-head dest-wrap__head" data-reveal-group>
+          {%- if destinations.eyebrow %}<p class="eyebrow" data-reveal>{{ destinations.eyebrow }}</p>{% endif %}
+          <h2 class="h2" data-reveal>{{ destinations.title | emphasis | safe }}</h2>
+          {%- if destinations.intro %}<p class="body dest-wrap__intro" data-reveal>{{ destinations.intro }}</p>{% endif %}
+        </div>
+        {%- endif %}
       <section class="dest" id="journal" aria-roledescription="carousel" aria-label="{{ destinations.label }}" data-dest data-autoplay="{{ destinations.autoplay_seconds or 6 }}">
         <div class="dest__bgs" aria-hidden="true">
           {%- for slide in destinations.slides %}
@@ -252,7 +259,7 @@ eleventyExcludeFromCollections: true
               </button>
             </h3>
             <div class="faq-item__panel" id="faq-a{{ loop.index }}" role="region" aria-labelledby="faq-q{{ loop.index }}">
-              <div class="faq-item__inner"><p class="faq-item__a">{{ item.answer }}</p></div>
+              <div class="faq-item__inner">{% for para in item.answer.split("\n\n") %}<p class="faq-item__a">{{ para }}</p>{% endfor %}</div>
             </div>
           </div>
           {%- endfor %}

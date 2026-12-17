@@ -147,6 +147,16 @@ content:
           - name: label
             label: Section name (for screen readers)
             type: string
+          - name: eyebrow
+            label: Small heading
+            type: string
+          - name: title
+            label: Heading
+            type: string
+            description: "Wrap words in *asterisks* to set them in italics"
+          - name: intro
+            label: Intro line
+            type: text
           - name: autoplay_seconds
             label: Seconds per slide
             type: number

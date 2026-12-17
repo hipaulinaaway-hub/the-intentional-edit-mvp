@@ -85,7 +85,7 @@ body { overflow-x: clip; }
 body.is-locked { overflow: hidden; }
 /* Text selection in our colours: brown on light sections, cream on the dark ones */
 ::selection { background: var(--brown); color: var(--cream); }
-:is(.hero, .dest, .cta, .quotes, .menu, .inquiry) ::selection { background: var(--cream); color: var(--brown-dark); }
+:is(.hero, .dest, .cta, .menu, .inquiry) ::selection { background: var(--cream); color: var(--brown-dark); }
 .inquiry__card ::selection { background: var(--brown); color: var(--cream); }
 h1, h2, h3, h4, p, ul, ol, figure, blockquote, address { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
@@ -317,8 +317,9 @@ input, textarea { font: inherit; color: inherit; }
   flex-direction: column;
   align-items: center;
   gap: 56px;
-  padding-top: var(--section-y);
-  padding-bottom: var(--section-y);
+  /* a little tighter than a standard section, so the brown doesn't feel empty */
+  padding-top: calc(var(--section-y) * 0.6);
+  padding-bottom: calc(var(--section-y) * 0.6);
   background: var(--cream);
 }
 /* Brown option (Services → Background in the CMS): cream text on warm brown, so the
@@ -435,7 +436,11 @@ input, textarea { font: inherit; color: inherit; }
    driven by the progress line under the active tab (main.js).
    ========================================================================== */
 /* Brown behind the slider, so the margin it opens from reads as brown, not cream */
-.dest-wrap { background: linear-gradient(var(--brown), var(--brown-dark)); } /* blends Services brown into the CTA brown, no seam */
+/* The Travel Journal: a sand section with a heading, so the photography stands out
+   between the brown Services and CTA */
+.dest-wrap { background: var(--sand); padding-top: calc(var(--section-y) * 0.7); }
+.dest-wrap__head { gap: 16px; margin-bottom: 48px; padding-inline: var(--gutter); }
+.dest-wrap__intro { max-width: 440px; color: var(--brown-85); }
 .dest {
   --foot: 156px; /* room for the tabs under the photos */
   position: relative;
@@ -540,6 +545,7 @@ input, textarea { font: inherit; color: inherit; }
   .dest__tab:hover { opacity: 1; }
   .dest__slide:has(.dest__inquire:hover) .dest__stack { transform: translateY(-6px); }
   .dest__arrow:hover { background-color: rgba(251, 249, 244, 0.12); }
+  .quotes__arrow:hover { background-color: var(--brown-20); }
 }
 
 /* Phones and small tablets (the four tabs don't fit under 1024px): photos and name centred,
@@ -577,7 +583,7 @@ input, textarea { font: inherit; color: inherit; }
   --x0: max(0px, (100% - 1440px) / 2);
   position: relative;
   isolation: isolate;
-  padding: max(calc(190 * var(--u)), 128px) var(--gutter);
+  padding: max(calc(150 * var(--u)), 104px) var(--gutter);
   overflow: hidden;
   background: var(--brown-dark);
   color: var(--cream);
@@ -625,7 +631,7 @@ input, textarea { font: inherit; color: inherit; }
   .cta {
     --u: min(calc(100vw / 390), 1.4px);
     min-height: 0;
-    padding: calc(136 * var(--u)) 24px;
+    padding: calc(112 * var(--u)) 24px;
     text-align: center;
   }
   .cta__photo--1 { left: 0; top: calc(110 * var(--u)); width: calc(104 * var(--u)); height: calc(142 * var(--u)); }
@@ -647,11 +653,15 @@ input, textarea { font: inherit; color: inherit; }
   gap: 60px;
   padding-top: var(--section-y);
   padding-bottom: var(--section-y);
-  background: var(--cream);
+  background: var(--brown);
+  color: var(--cream);
+  /* the handwritten blue, lifted so it reads on brown */
+  --blue: #b9cddd;
 }
+.faq ::selection { background: var(--cream); color: var(--brown-dark); }
 .faq__left { display: flex; flex-direction: column; gap: 48px; }
 .faq__intro { display: flex; flex-direction: column; gap: 20px; }
-.faq__intro .body { color: var(--brown-85); }
+.faq__intro .body { color: var(--cream-85); }
 .faq__note {
   align-self: flex-start;
   margin: 24px 0 0 4px;
@@ -660,8 +670,8 @@ input, textarea { font: inherit; color: inherit; }
   white-space: nowrap;
 }
 
-.faq__list { border-bottom: 1px solid var(--brown-20); }
-.faq-item { border-top: 1px solid var(--brown-20); }
+.faq__list { border-bottom: 1px solid rgba(251, 249, 244, 0.22); }
+.faq-item { border-top: 1px solid rgba(251, 249, 244, 0.22); }
 .faq-item__btn {
   display: flex;
   align-items: center;
@@ -676,7 +686,7 @@ input, textarea { font: inherit; color: inherit; }
   font-weight: 500;
   font-size: calc(26px * var(--type));
   line-height: 1.2;
-  color: var(--brown);
+  color: var(--cream);
   letter-spacing: -0.03em;
 }
 /* + / – drawn in CSS so it can animate */
@@ -714,8 +724,9 @@ input, textarea { font: inherit; color: inherit; }
   padding-bottom: 26px;
   font-size: calc(16px * var(--type));
   line-height: calc(26px * var(--type));
-  color: var(--brown-85);
+  color: var(--cream-85);
 }
+.faq-item__a:not(:last-child) { padding-bottom: 12px; } /* paragraphs in one answer sit 12px apart */
 
 /* ==========================================================================
    09 Kind words (testimonials) — on/off and content in Pages CMS
@@ -729,11 +740,16 @@ input, textarea { font: inherit; color: inherit; }
   gap: 32px;
   padding: calc(var(--section-y) + 40px) var(--gutter); /* roomier than a standard section: 184px on desktop */
   overflow: hidden;
-  background: var(--brown-dark);
-  color: var(--cream);
+  background: var(--cream);
+  color: var(--brown);
   text-align: center;
 }
-.quotes__eyebrow { color: var(--cream-75); }
+.quotes ::selection { background: var(--brown); color: var(--cream); }
+/* the round arrows are cream line art: tint them brown on the cream background */
+.quotes__arrow img { filter: brightness(0) saturate(100%) invert(24%) sepia(35%) saturate(1200%) hue-rotate(345deg) brightness(90%); }
+.quotes__arrow img { opacity: 1; }
+.quotes .dest__ring { stroke: var(--brown); }
+.quotes__eyebrow { color: var(--brown-80); }
 .quotes__stage {
   display: grid;
   grid-template-columns: 48px minmax(0, 760px) 48px;
@@ -756,13 +772,13 @@ input, textarea { font: inherit; color: inherit; }
   text-wrap: balance;
 }
 .quote__by { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.quote__name { font-family: var(--script); font-size: calc(30px * var(--type)); line-height: 1.2; color: var(--sand); }
-.quote__trip { font-size: calc(11px * var(--type)); letter-spacing: 0.2em; text-transform: uppercase; color: var(--cream-75); }
+.quote__name { font-family: var(--script); font-size: calc(30px * var(--type)); line-height: 1.2; color: var(--blue); }
+.quote__trip { font-size: calc(11px * var(--type)); letter-spacing: 0.2em; text-transform: uppercase; color: var(--brown-80); }
 /* The next arrow's outline fills up as the countdown to the next review (same ring as the slider) */
 .quotes__ring { display: block; }
 .quotes.is-paused .quotes__ring circle { animation-play-state: paused; }
 .quotes.is-static .quotes__ring { display: none; }
-.quotes__count { font-size: calc(12px * var(--type)); letter-spacing: 0.2em; color: var(--cream-75); }
+.quotes__count { font-size: calc(12px * var(--type)); letter-spacing: 0.2em; color: var(--brown-80); }
 @media (max-width: 767px) {
   .quotes { gap: 24px; padding: 136px 24px; } /* taller than the standard 88px */
   .quotes__stage { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: 32px 12px; }
@@ -1340,7 +1356,7 @@ input, textarea { font: inherit; color: inherit; }
   .hero__text { display: none; }
 
   /* Services — horizontal scroll-snap carousel */
-  .services { gap: 40px; padding: var(--section-y) 0; }
+  .services { gap: 40px; padding: calc(var(--section-y) * 0.7) 0; }
   .services__cards {
     display: flex;
     flex-wrap: nowrap;
