@@ -862,6 +862,7 @@ input, textarea { font: inherit; color: inherit; }
 }
 .footer__logo { width: 78px; flex: none; }
 .footer__logo img { width: 100%; height: auto; }
+@media (min-width: 1024px) { .footer__logo { width: 100px; } } /* desktop only: a little bigger than 78px */
 .footer__contact { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; width: 360px; text-align: right; }
 .footer__contact .h4 { color: var(--brown); }
 .footer__contact a { color: var(--brown); }
