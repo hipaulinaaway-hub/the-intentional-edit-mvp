@@ -54,8 +54,8 @@ eleventyExcludeFromCollections: true
       <nav class="sticky-nav__inner" aria-label="Main (compact)">
         <ul class="nav__group nav__group--left">
           <li><a class="nav__link" href="#services">Services</a></li>
-          <li><a class="nav__link" href="#about">About</a></li>
           <li><a class="nav__link" href="{{ site.journal_url or "#" }}">Journal</a></li>
+          <li><a class="nav__link" href="#about">About</a></li>
         </ul>
         <a class="sticky-nav__logo" href="#top" aria-label="The Intentional Edit — back to top"></a>
         <div class="nav__group nav__group--right">
@@ -81,8 +81,8 @@ eleventyExcludeFromCollections: true
       <nav class="nav" aria-label="Main">
         <ul class="nav__group nav__group--left">
           <li><a class="nav__link" href="#services">Services</a></li>
-          <li><a class="nav__link" href="#about">About</a></li>
           <li><a class="nav__link" href="{{ site.journal_url or "#" }}">Journal</a></li>
+          <li><a class="nav__link" href="#about">About</a></li>
         </ul>
         <a class="nav__logo" href="#top" aria-label="The Intentional Edit — home">
           <picture>
@@ -118,7 +118,7 @@ eleventyExcludeFromCollections: true
 
     <main id="main">
       <!-- 02 Services -->
-      <section class="services" id="services" aria-labelledby="services-title">
+      <section class="services{% if services.background == 'brown' %} services--brown{% endif %}" id="services" aria-labelledby="services-title">
         <div class="section-head" data-reveal-group>
           <p class="eyebrow" data-reveal>{{ services.eyebrow }}</p>
           <h2 class="h2" id="services-title" data-reveal>{{ services.title | emphasis | safe }}</h2>
@@ -132,8 +132,9 @@ eleventyExcludeFromCollections: true
               <span class="card__photo">{% picture item.image, item.image_alt, "(max-width: 767px) 202px, (max-width: 1199px) 30vw, 268px", [320, 540, 800] %}</span>
             </div>
             <div class="card__text">
+              <p class="card__num" aria-hidden="true">{{ "0" if loop.index < 10 }}{{ loop.index }}</p>
               <h3 class="h3"><button class="card__btn" type="button" data-inquire data-service="{{ item.form_option }}">{{ item.title }}<span class="sr-only"> — start an inquiry</span></button></h3>
-              <p class="body card__desc">{{ item.description }}</p>
+              {%- if item.subheading %}<p class="card__sub">{% for line in item.subheading.split(". ") %}<span class="card__sub-line">{{ line }}{% if not loop.last %}.{% endif %}</span>{% if not loop.last %} {% endif %}{% endfor %}</p>{% endif %}
             </div>
           </article>
           {%- endeach %}
@@ -143,7 +144,15 @@ eleventyExcludeFromCollections: true
       </section>
 
       {%- if destinations.show and destinations.slides.length %}
-      <!-- 03 Destinations slider -->
+      <!-- 03 Destinations slider (The Journal) -->
+      <div class="dest-wrap">
+        {%- if destinations.title %}
+        <div class="section-head dest-wrap__head" data-reveal-group>
+          {%- if destinations.eyebrow %}<p class="eyebrow" data-reveal>{{ destinations.eyebrow }}</p>{% endif %}
+          <h2 class="h2" data-reveal>{{ destinations.title | emphasis | safe }}</h2>
+          {%- if destinations.intro %}<p class="body dest-wrap__intro" data-reveal>{{ destinations.intro }}</p>{% endif %}
+        </div>
+        {%- endif %}
       <section class="dest" id="journal" aria-roledescription="carousel" aria-label="{{ destinations.label }}" data-dest data-autoplay="{{ destinations.autoplay_seconds or 6 }}">
         <div class="dest__bgs" aria-hidden="true">
           {%- for slide in destinations.slides %}
@@ -179,7 +188,30 @@ eleventyExcludeFromCollections: true
           </div>
         </div>
       </section>
+      </div>
       {%- endif %}
+
+      <!-- 08 Start planning -->
+      <section class="cta" aria-labelledby="cta-title">
+        {#- three mood photos scattered around the copy (the bottom one is desktop only); they drift at different speeds on scroll -#}
+        <div class="cta__photos" aria-hidden="true" data-reveal-group>
+          {%- if cta.photo_1 %}
+          <div class="cta__photo cta__photo--1" data-reveal data-speed="-0.6">{% picture cta.photo_1, "", "(max-width: 959px) 36vw, 261px", [280, 420, 560, 800] %}</div>
+          {%- endif %}
+          {%- if cta.photo_2 %}
+          <div class="cta__photo cta__photo--2" data-reveal data-speed="0.5">{% picture cta.photo_2, "", "(max-width: 959px) 44vw, 261px", [280, 420, 560, 800] %}</div>
+          {%- endif %}
+          {%- if cta.photo_3 %}
+          <div class="cta__photo cta__photo--3" data-reveal data-speed="-0.9">{% picture cta.photo_3, "", "239px", [240, 480, 720] %}</div>
+          {%- endif %}
+        </div>
+        <img class="cta__script" src="/assets/svg/script-background.svg" alt="" aria-hidden="true">
+        <div class="cta__content" data-reveal-group>
+          <h2 class="cta__title" id="cta-title" data-reveal><span class="cta__title-inner">{{ cta.title | emphasis | safe }}</span></h2>
+          <p class="body-lg cta__text" data-reveal>{{ cta.text }}</p>
+          <button class="btn btn--light" type="button" data-inquire data-reveal>{{ cta.button }}</button>
+        </div>
+      </section>
 
       <!-- 04 Meet Tyler -->
       <section class="about" id="about" aria-labelledby="about-title">
@@ -202,28 +234,6 @@ eleventyExcludeFromCollections: true
           {%- if about.signature %}
           <p class="script-lg about__sign" data-reveal>{{ about.signature }}</p>
           {%- endif %}
-        </div>
-      </section>
-
-      <!-- 08 Start planning -->
-      <section class="cta" aria-labelledby="cta-title">
-        {#- three mood photos scattered around the copy (the bottom one is desktop only); they drift at different speeds on scroll -#}
-        <div class="cta__photos" aria-hidden="true" data-reveal-group>
-          {%- if cta.photo_1 %}
-          <div class="cta__photo cta__photo--1" data-reveal data-speed="-0.6">{% picture cta.photo_1, "", "(max-width: 959px) 36vw, 261px", [280, 420, 560, 800] %}</div>
-          {%- endif %}
-          {%- if cta.photo_2 %}
-          <div class="cta__photo cta__photo--2" data-reveal data-speed="0.5">{% picture cta.photo_2, "", "(max-width: 959px) 44vw, 261px", [280, 420, 560, 800] %}</div>
-          {%- endif %}
-          {%- if cta.photo_3 %}
-          <div class="cta__photo cta__photo--3" data-reveal data-speed="-0.9">{% picture cta.photo_3, "", "239px", [240, 480, 720] %}</div>
-          {%- endif %}
-        </div>
-        <img class="cta__script" src="/assets/svg/script-background.svg" alt="" aria-hidden="true">
-        <div class="cta__content" data-reveal-group>
-          <h2 class="cta__title" id="cta-title" data-reveal><span class="cta__title-inner">{{ cta.title | emphasis | safe }}</span></h2>
-          <p class="body-lg cta__text" data-reveal>{{ cta.text }}</p>
-          <button class="btn btn--light" type="button" data-inquire data-reveal>{{ cta.button }}</button>
         </div>
       </section>
 
@@ -250,7 +260,7 @@ eleventyExcludeFromCollections: true
               </button>
             </h3>
             <div class="faq-item__panel" id="faq-a{{ loop.index }}" role="region" aria-labelledby="faq-q{{ loop.index }}">
-              <div class="faq-item__inner"><p class="faq-item__a">{{ item.answer }}</p></div>
+              <div class="faq-item__inner">{% for para in item.answer.split("\n\n") %}<p class="faq-item__a">{{ para }}</p>{% endfor %}</div>
             </div>
           </div>
           {%- endfor %}
@@ -289,11 +299,16 @@ eleventyExcludeFromCollections: true
       <!-- 10 Instagram strip -->
       {%- if instagram.tiles and instagram.tiles.length %}
       <section class="ig" aria-label="Instagram {{ site.instagram_handle }}">
-        <ul class="ig__list" data-reveal style="--ig-count: {{ instagram.tiles.length }}">
-          {%- asyncEach tile in instagram.tiles %}
-          <li><a class="ig__tile" href="{{ site.instagram_url }}" target="_blank" rel="noopener">{% picture tile.image, tile.alt, "(max-width: 767px) 140px, (max-width: 1199px) 180px, 14vw", [200, 400] %}</a></li>
-          {%- endeach %}
-        </ul>
+        {#- a slow ticker: the tiles are drawn three times and the strip slides one set's width, then loops; the copies are hidden from screen readers and the keyboard -#}
+        <div class="ig__list" data-reveal>
+          <ul class="ig__track">
+            {%- for copy in [1, 2, 3] %}
+            {%- asyncEach tile in instagram.tiles %}
+            <li{% if copy > 1 %} aria-hidden="true"{% endif %}><a class="ig__tile" href="{{ site.instagram_url }}" target="_blank" rel="noopener"{% if copy > 1 %} tabindex="-1"{% endif %}>{% picture tile.image, tile.alt, "(max-width: 767px) 140px, (max-width: 1199px) 180px, 16vw", [200, 400] %}</a></li>
+            {%- endeach %}
+            {%- endfor %}
+          </ul>
+        </div>
       </section>
       {%- endif %}
     </main>
@@ -303,6 +318,7 @@ eleventyExcludeFromCollections: true
       <div class="footer__top">
         <ul class="footer__links" data-reveal>
           <li><a class="nav__link" href="#services">Services</a></li>
+          <li><a class="nav__link" href="{{ site.journal_url or "#" }}">Journal</a></li>
           <li><a class="nav__link" href="#about">About</a></li>
           <li><a class="nav__link" href="#faq">FAQ</a></li>
           <li><button class="nav__link" type="button" data-inquire>Inquire</button></li>
@@ -335,8 +351,8 @@ eleventyExcludeFromCollections: true
     <div class="menu__content">
       <ul class="menu__links">
         <li><a class="menu__link" href="#services" data-menu-link>Services</a></li>
-        <li><a class="menu__link" href="#about" data-menu-link>About</a></li>
         <li><a class="menu__link" href="{{ site.journal_url or "#" }}" data-menu-link>Journal</a></li>
+        <li><a class="menu__link" href="#about" data-menu-link>About</a></li>
         <li><a class="menu__link" href="#faq" data-menu-link>FAQ</a></li>
         <li><button class="menu__link" type="button" data-inquire>Inquire</button></li>
       </ul>

@@ -1,6 +1,9 @@
 {
   "show": true,
   "label": "Destinations",
+  "eyebrow": "Where to next",
+  "title": "The Travel *Journal*",
+  "intro": "A collection of places I’ve explored, stays worth lingering in, and moments worth experiencing for yourself.",
   "autoplay_seconds": 6,
   "slides": [
     {

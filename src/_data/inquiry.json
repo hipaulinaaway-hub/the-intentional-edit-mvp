@@ -12,19 +12,19 @@
   "step1_question": "What can I help you with?",
   "options": [
     {
-      "title": "Hotels & villas",
-      "description": "I know where I want to go and need the right stay.",
-      "description_mobile": "I know where I want to go."
-    },
-    {
-      "title": "Trip planning",
-      "description": "One destination, planned day by day.",
+      "title": "The Intentional Edit",
+      "description": "Imagined by you. Brought to life by me.",
       "description_mobile": ""
     },
     {
-      "title": "Full concierge",
-      "description": "Multi-stop, every detail handled, door to door.",
-      "description_mobile": "Every detail handled, door to door."
+      "title": "The Curated Escape",
+      "description": "The framework, handled. The wandering, yours.",
+      "description_mobile": ""
+    },
+    {
+      "title": "The Stay",
+      "description": "You’ve found the place. I’ll make it better.",
+      "description_mobile": ""
     },
     {
       "title": "Not sure yet",

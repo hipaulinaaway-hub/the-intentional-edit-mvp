@@ -9,6 +9,12 @@ Context for Claude sessions working on this site. First written on 2026-11-25 fr
 - Commit messages describe the visible change in plain words, e.g. "Slider (phones): 10% taller".
 - Check mobile (iOS Safari) as well as desktop. Most past work has been fine-tuning for phones.
 
+## Previews and security (added 2026-12-14)
+Palina works on an EPAM-managed laptop. On 14 Dec its security monitoring flagged a DNS lookup of `claude-project-thread-obo42i.the-intentional-edit-mvp.pages.dev` as a suspicious "Anthropic lookalike" domain. Cloudflare Pages names every branch preview after its git branch, so a `claude/...` branch produces a `claude-...pages.dev` address. To keep this from happening again:
+- **Never let "claude" or "anthropic" appear in a preview address.** Push preview builds to a branch with a neutral name (e.g. `preview`), or share only the hash link Cloudflare gives each deploy (`<hash>.the-intentional-edit-mvp.pages.dev`). Don't share or open the `claude-*` branch alias.
+- **Don't open sites in the browser on Palina's computer** (the Claude desktop browser pane or Chrome) to check a preview or the live site. Check from the cloud machine instead: the Cloudflare Pages check run on the commit (`gh api repos/hipaulinaaway-hub/the-intentional-edit-mvp/commits/<sha>/check-runs`) gives the build status and preview URLs, and screenshots come from a local `npm run build` with Playwright.
+- Send Palina the link and let her decide where to open it.
+
 ## What it is
 A one-page website for **The Intentional Edit**, a travel-planning business run by **Tyler** (the "Meet Tyler" section). Built from the Figma file "The Intentional Edit" → **Web MVP**. Right now it's a client preview, not a launched site.
 
