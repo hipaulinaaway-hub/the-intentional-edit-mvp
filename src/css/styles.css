@@ -809,7 +809,7 @@ input, textarea { font: inherit; color: inherit; }
 /* ==========================================================================
    10 Instagram strip
    ========================================================================== */
-.ig { background: var(--sand); }
+.ig { background: var(--brown-dark); padding-block: 28px; } /* brown frame so the cream Instagram graphics stand out; the footer below stays cream */
 /* Slow ticker: three copies of the tiles slide left by one copy's width, then loop.
    Each tile carries its own right gap so one copy is exactly a third of the track.
    Hover pauses it; with reduced motion it sits still and scrolls by hand. */
@@ -1414,6 +1414,7 @@ input, textarea { font: inherit; color: inherit; }
 
   /* Instagram */
   .ig__track { --ig-w: 140px; --ig-time: 45s; }
+  .ig { padding-block: 18px; }
   .ig__track li { padding-right: 5px; }
 
   /* Footer */
