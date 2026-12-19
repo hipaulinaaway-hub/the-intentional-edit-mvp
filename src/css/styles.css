@@ -602,13 +602,6 @@ input, textarea { font: inherit; color: inherit; }
   background: var(--brown-dark);
   color: var(--cream);
 }
-.cta__photo { position: absolute; z-index: -2; overflow: hidden; }
-.cta__photo img { width: 100%; height: 100%; object-fit: cover; }
-/* Airy layout: two small photos tucked against the edges, the third one low on the
-   left, so most of the moving script stays visible around the copy */
-.cta__photo--1 { left: calc(var(--x0) + 96 * var(--u));   top: calc(96 * var(--u));  width: calc(188 * var(--u)); height: calc(256 * var(--u)); }
-.cta__photo--2 { left: calc(var(--x0) + 1172 * var(--u)); top: calc(48 * var(--u));  width: calc(172 * var(--u)); height: calc(234 * var(--u)); }
-.cta__photo--3 { left: calc(var(--x0) + 300 * var(--u));  top: calc(500 * var(--u)); width: calc(150 * var(--u)); height: calc(204 * var(--u)); }
 .cta__script {
   position: absolute;
   /* centred behind the copy; main.js drifts it sideways with `translate` on scroll */
@@ -648,10 +641,7 @@ input, textarea { font: inherit; color: inherit; }
     padding: calc(112 * var(--u)) 24px;
     text-align: center;
   }
-  .cta__photo--1 { left: 0; top: calc(110 * var(--u)); width: calc(104 * var(--u)); height: calc(142 * var(--u)); }
-  .cta__photo--2 { left: auto; right: 0; top: calc(24 * var(--u)); width: calc(120 * var(--u)); height: calc(164 * var(--u)); }
-  .cta__photo--3 { display: none; }
-  .cta__script { left: 50%; top: 50%; width: calc(720 * var(--u)); }
+        .cta__script { left: 50%; top: 50%; width: calc(720 * var(--u)); }
   .cta__content { align-items: center; gap: 24px; width: auto; max-width: 342px; margin-inline: auto; }
   .cta__text { max-width: 318px; }
 }
