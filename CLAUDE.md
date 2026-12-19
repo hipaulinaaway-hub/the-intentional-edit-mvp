@@ -15,6 +15,11 @@ Palina works on an EPAM-managed laptop. On 14 Dec its security monitoring flagge
 - **Don't open sites in the browser on Palina's computer** (the Claude desktop browser pane or Chrome) to check a preview or the live site. Check from the cloud machine instead: the Cloudflare Pages check run on the commit (`gh api repos/hipaulinaaway-hub/the-intentional-edit-mvp/commits/<sha>/check-runs`) gives the build status and preview URLs, and screenshots come from a local `npm run build` with Playwright.
 - Send Palina the link and let her decide where to open it.
 
+## Hosting moved (19 Dec 2026)
+- Tyler approved the homepage on 19 Dec. The Pages project `the-intentional-edit-mvp` now lives in **Tyler's Cloudflare account** (Palina is a collaborator there) and builds from this repo, which stays in Palina's GitHub until the full site is finished. The old project in Palina's Cloudflare was deleted (one repo can only be linked to one Cloudflare account).
+- Same address and settings: `https://the-intentional-edit-mvp.pages.dev`, build `npm run build` → `_site`, `NODE_VERSION=22`. Pushing to `main` deploys; check builds through the GitHub check runs. Claude needs no Cloudflare access.
+- Tyler edits through Pages CMS with her own GitHub (`Theintentionaledit`) once she is a collaborator on this repo. Custom domain: later, possibly set up by Tyler.
+
 ## What it is
 A one-page website for **The Intentional Edit**, a travel-planning business run by **Tyler** (the "Meet Tyler" section). Built from the Figma file "The Intentional Edit" → **Web MVP**. Right now it's a client preview, not a launched site.
 
