@@ -134,7 +134,7 @@ eleventyExcludeFromCollections: true
             <div class="card__text">
               <p class="card__num" aria-hidden="true">{{ "0" if loop.index < 10 }}{{ loop.index }}</p>
               <h3 class="h3"><button class="card__btn" type="button" data-inquire data-service="{{ item.form_option }}">{{ item.title }}<span class="sr-only"> — start an inquiry</span></button></h3>
-              {%- if item.subheading %}<p class="card__sub">{{ item.subheading }}</p>{% endif %}
+              {%- if item.subheading %}<p class="card__sub">{% for line in item.subheading.split(". ") %}<span class="card__sub-line">{{ line }}{% if not loop.last %}.{% endif %}</span>{% if not loop.last %} {% endif %}{% endfor %}</p>{% endif %}
             </div>
           </article>
           {%- endeach %}

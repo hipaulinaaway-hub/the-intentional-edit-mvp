@@ -1392,6 +1392,7 @@ input, textarea { font: inherit; color: inherit; }
   .services__cards .card { flex: none; width: 236px; max-width: none; gap: 20px; scroll-snap-align: center; }
   .card__photo { inset: 10.29% 12.87%; width: 74.26%; height: 79.41%; } /* 35px inside 272×340 */
   .card__text { gap: 8px; }
+  .card__sub-line { display: block; } /* phones: one sentence per line */
   /* a touch wider than the card (into half of each gap) so every description stays on two lines */
   .card__desc { max-width: none; width: calc(100% + 16px); margin-inline: -8px; font-size: calc(16px * var(--type)); line-height: calc(25px * var(--type)); }
 
