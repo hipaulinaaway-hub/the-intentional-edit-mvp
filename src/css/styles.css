@@ -374,6 +374,9 @@ input, textarea { font: inherit; color: inherit; }
 }
 .card__media { transition: transform 0.5s var(--ease); }
 .card__text { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.card__num { font-family: var(--serif); font-size: calc(18px * var(--type)); line-height: 1; letter-spacing: 0.04em; opacity: 0.8; }
+.card__sub { max-width: 300px; font-family: var(--serif); font-style: italic; font-size: calc(20px * var(--type)); line-height: 1.3; color: var(--brown-85); text-wrap: balance; }
+.services--brown .card__sub { color: var(--cream-85); }
 .card__desc { max-width: 300px; color: var(--brown-85); font-size: calc(15px * var(--type)); line-height: calc(24px * var(--type)); }
 /* The title button stretches over the whole card, so clicking anywhere opens the inquiry */
 .card { position: relative; cursor: pointer; }

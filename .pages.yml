@@ -114,9 +114,9 @@ content:
                 label: Title
                 type: string
                 required: true
-              - name: description
-                label: Description
-                type: text
+              - name: subheading
+                label: Subheading (shown in italics)
+                type: string
               - name: image
                 label: Photo
                 type: image
@@ -129,7 +129,7 @@ content:
               - name: form_option
                 label: Pre-selects this inquiry option
                 type: string
-                description: "Clicking the card opens the inquiry form with this option ticked. Must match an option title in Inquiry form → Options exactly (e.g. Trip planning). Leave empty to pre-select nothing."
+                description: "Clicking the card opens the inquiry form with this option ticked. Must match an option title in Inquiry form → Options exactly (e.g. The Stay). Leave empty to pre-select nothing."
           - name: button
             label: Button label
             type: string

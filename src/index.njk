@@ -132,8 +132,9 @@ eleventyExcludeFromCollections: true
               <span class="card__photo">{% picture item.image, item.image_alt, "(max-width: 767px) 202px, (max-width: 1199px) 30vw, 268px", [320, 540, 800] %}</span>
             </div>
             <div class="card__text">
+              <p class="card__num" aria-hidden="true">{{ "0" if loop.index < 10 }}{{ loop.index }}</p>
               <h3 class="h3"><button class="card__btn" type="button" data-inquire data-service="{{ item.form_option }}">{{ item.title }}<span class="sr-only"> — start an inquiry</span></button></h3>
-              <p class="body card__desc">{{ item.description }}</p>
+              {%- if item.subheading %}<p class="card__sub">{{ item.subheading }}</p>{% endif %}
             </div>
           </article>
           {%- endeach %}

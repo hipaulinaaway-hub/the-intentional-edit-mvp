@@ -5,25 +5,25 @@
   "background": "brown",
   "items": [
     {
-      "title": "Hotels & Villas",
-      "description": "Rest by the water or wake in the mountains, with preferred-partner perks.",
-      "image": "/assets/img/service-hotels.jpg",
-      "image_alt": "White stone steps leading up to a villa doorway framed by potted plants",
-      "form_option": "Hotels & villas"
-    },
-    {
-      "title": "Trip Planning",
-      "description": "The culture, the food, the hidden gems, planned day by day around your pace.",
-      "image": "/assets/img/service-trip.jpg",
-      "image_alt": "A traveller on a mountain trail above a turquoise alpine lake",
-      "form_option": "Trip planning"
-    },
-    {
-      "title": "Full Concierge",
-      "description": "Every detail handled, before and during your trip, so all you have to do is arrive.",
+      "title": "The Intentional Edit",
+      "subheading": "Imagined by you. Brought to life by me.",
       "image": "/assets/img/service-concierge.jpg",
       "image_alt": "A white resort pavilion above a pool and tropical gardens at sunset",
-      "form_option": "Full concierge"
+      "form_option": "The Intentional Edit"
+    },
+    {
+      "title": "The Curated Escape",
+      "subheading": "The framework, handled. The wandering, yours.",
+      "image": "/assets/img/service-trip.jpg",
+      "image_alt": "A traveller on a mountain trail above a turquoise alpine lake",
+      "form_option": "The Curated Escape"
+    },
+    {
+      "title": "The Stay",
+      "subheading": "You’ve found the place. I’ll make it better.",
+      "image": "/assets/img/service-hotels.jpg",
+      "image_alt": "White stone steps leading up to a villa doorway framed by potted plants",
+      "form_option": "The Stay"
     }
   ]
 }
