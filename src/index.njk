@@ -22,6 +22,7 @@ eleventyExcludeFromCollections: true
   <meta property="og:site_name" content="The Intentional Edit">
   <meta property="og:title" content="{{ site.title }}">
   <meta property="og:description" content="{{ site.description }}">
+  <link rel="canonical" href="{{ siteUrl }}/">
   <meta property="og:url" content="{{ siteUrl }}/">
   {%- if site.share_image %}
   <meta property="og:image" content="{{ siteUrl }}{% imageUrl site.share_image, 1200, "jpeg" %}">

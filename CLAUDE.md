@@ -56,12 +56,12 @@ Pages CMS edit (= commit to main) ──► Cloudflare Pages: npm run build ─�
 - Claude access: use the cloud environment **the-intentional-edit**. It allows `api.cloudflare.com`, and the Cloudflare API token "Claude – The Intentional Edit" is saved there as a network secret. The proxy adds it to requests automatically, so never put it in code or chat.
 
 ## Before launch / open items
-- [ ] Turn off **Hide site from search engines** (Pages CMS → Site settings).
+- [x] Turned off **Hide site from search engines** on 23 Dec 2026, once the domain was live.
 - [x] Formspree connected (form `mkjryqjq`, set in `src/_data/site.json` → `formspree_id`). Test it with a real submission before launch.
 - [ ] Replace the sample reviews with real ones, or switch the section off.
 - [ ] Tyler signs off the copy (FAQ, hero, About).
 - [ ] Terms & Conditions and Privacy pages (not built yet).
-- [ ] Custom domain on Cloudflare. Then update `url` in `src/_data/site.json`, which is still `the-intentional-edit-mvp.pages.dev`.
+- [x] Custom domain `theintentional-edit.com` is live on the Pages project in Tyler's Cloudflare (23 Dec 2026); `url` in `src/_data/site.json` updated. www not confirmed.
 - [ ] Optional: retire or archive the old `the-intentional-edit` repo and its Worker.
 
 ## Run locally
