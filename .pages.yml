@@ -115,7 +115,7 @@ content:
                 type: string
                 required: true
               - name: subheading
-                label: Subheading (shown in italics)
+                label: Subheading (one short line)
                 type: string
               - name: image
                 label: Photo
